@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transferencia Bancaria - Finalizar Pago</title>
+    <!-- Fuentes Oswald (títulos) y Open Sans (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Oswald:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables y Estilos Base */
+        :root {
+            --primary-color: #CC0000;
+            --secondary-color: #FFC300;
+            --success-color: #2ecc71;
+            --bg-color: #f7f7f7;
+            --text-color: #333;
+            --dark-bg: #1a1a1a;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif; 
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        h1, h2, h3, .oswald {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .header-section {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        .logo {
+            max-width: 250px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        .security-info {
+            font-size: 0.9em;
+            color: #555;
+            font-style: italic;
+        }
+        .security-info strong {
+            color: var(--primary-color);
+        }
+        /* Indicador de precios dinámicos */
+        #loading-indicator {
+            text-align: center;
+            padding: 10px;
+            background-color: #FFF3CD;
+            color: #856404;
+            border: 1px solid #FFEEBA;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: block; /* Muestra por defecto */
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* --- Selector de Países (Plegable) --- */
+        .country-selector {
+            display: flex;
+            flex-direction: column; /* Apila elementos */
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            padding: 15px;
+            background: var(--dark-bg);
+            border-radius: 8px;
+        }
+        .main-flags, .more-flags-content {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center;
+            gap: 10px;
+        }
+        /* Contenedor Plegable */
+        .more-flags-container {
+            max-height: 0; /* Plegado por defecto */
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding-top: 0;
+            border-top: 1px solid transparent;
+        }
+        .more-flags-container.expanded {
+            max-height: 500px; /* Altura máxima para expansión */
+            padding-top: 10px;
+            border-top: 1px solid #555; /* Separador sutil */
+        }
+        .toggle-button {
+            background: #444;
+            color: var(--secondary-color);
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        .toggle-button:hover {
+            background: #555;
+        }
+        /* Estilo de la bandera */
+        .country-flag {
+            padding: 10px 15px;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #333;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .country-flag:hover {
+            background: #555;
+            border-color: var(--secondary-color);
+        }
+        .country-flag.active {
+            border-color: var(--success-color);
+            background: var(--success-color);
+            color: var(--dark-bg);
+        }
+        .country-flag img {
+            width: 25px;
+            height: 18px;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        .country-flag span {
+             display: none; /* Ocultar nombres por defecto en móvil */
+        }
+        
+        @media (min-width: 500px) {
+            .country-flag span {
+                display: inline; /* Mostrar nombres en pantallas más grandes */
+            }
+        }
+
+
+        /* Detalles de Transferencia */
+        .transfer-details h2 {
+            color: var(--primary-color);
+            font-size: 1.6em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+            flex-basis: 35%;
+        }
+        .detail-value {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--text-color);
+            text-align: right;
+            flex-basis: 65%;
+            word-break: break-all;
+        }
+        .copy-button {
+            background: var(--secondary-color);
+            color: var(--dark-bg);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-left: 10px;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .copy-button:hover {
+            background: #FFD55C;
+            transform: translateY(-1px);
+        }
+        
+        /* Contenedor de Acciones (Copiar + WhatsApp) */
+        .action-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.5);
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .whatsapp-button:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+        .whatsapp-button img {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* Botón de Regreso (Discreto) */
+        .back-link {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.85em;
+        }
+        .back-link a {
+            color: #888;
+            transition: color 0.2s;
+            text-decoration: underline;
+        }
+        .back-link a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Mensaje de Confirmación (Oculto) */
+        .confirmation-message {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <!-- Sección de Encabezado y Seguridad -->
+        <div class="header-section">
+            <!-- Logo de Libros VIP (simulado) -->
+            <img src="https://i.ibb.co/pjHCxxgX/Dise-o-sin-t-tulo.png" alt="Logo de Libros VIP" class="logo">
+            <p class="security-info">
+                Proceso de pago en 1 paso. Tu acceso a la **Mega Biblioteca VIP** se activa inmediatamente tras la confirmación de la transferencia.
+            </p>
+        </div>
+        
+        <!-- Indicador de Precios Dinámicos -->
+        <div id="loading-indicator">
+            <span id="loading-text">Cargando tasas de cambio...</span>
+        </div>
+
+        <!-- Selector de Países/Monedas Plegable -->
+        <div class="country-selector">
+            <!-- Opciones Principales (Siempre Visibles) -->
+            <div class="main-flags">
+                <button class="country-flag active" data-country="ars" onclick="selectCountry('ars')">
+                    <img src="https://flagsapi.com/AR/flat/32.png" alt="Bandera Argentina">
+                    <span>ARS</span>
+                </button>
+                <button class="country-flag" data-country="usd" onclick="selectCountry('usd')">
+                    <img src="https://flagsapi.com/US/flat/32.png" alt="Bandera EEUU/Global">
+                    <span>USD</span>
+                </button>
+                <button class="country-flag" data-country="eur" onclick="selectCountry('eur')">
+                    <img src="https://flagsapi.com/ES/flat/32.png" alt="Bandera Europa/Euro">
+                    <span>EUR</span>
+                </button>
+            </div>
+
+            <!-- Opciones Adicionales (Plegables) - Ahora MXN y BRL -->
+            <div class="more-flags-container" id="more-flags-container">
+                <div class="more-flags-content">
+                    <button class="country-flag" data-country="mxn" onclick="selectCountry('mxn')">
+                        <img src="https://flagsapi.com/MX/flat/32.png" alt="Bandera México">
+                        <span>MXN</span>
+                    </button>
+                    <button class="country-flag" data-country="brl" onclick="selectCountry('brl')">
+                        <img src="https://flagsapi.com/BR/flat/32.png" alt="Bandera Brasil">
+                        <span>BRL</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Botón para expandir/colapsar -->
+            <button id="toggle-countries-btn" class="toggle-button" onclick="toggleMoreCountries()">
+                Ver más opciones (+)
+            </button>
+        </div>
+        <!-- Fin Selector Plegable -->
+
+        <!-- Detalles de Transferencia (Contenido Dinámico) -->
+        <div class="transfer-details">
+            <h2 id="transfer-title">Datos de Transferencia en Pesos Argentinos (ARS)</h2>
+            
+            <!-- ARS (Argentina) -->
+            <div id="ars-details" class="country-data" data-country="ars">
+                <div class="detail-item">
+                    <!-- ARS MANTENIDO FIJO -->
+                    <span class="detail-label">Monto Exacto a Transferir:</span>
+                    <span class="detail-value" id="ars-amount">ARS 9.900,00</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">CBU/CVU:</span>
+                    <span class="detail-value" id="ars-id">0000003100000010000000</span>
+                    <button class="copy-button" onclick="copyText('ars-id')">Copiar CVU</button>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Banco:</span>
+                    <span class="detail-value">Banco Digital Argentino (BDI)</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Titular:</span>
+                    <span class="detail-value">Libros VIP S.A.</span>
+                </div>
+            </div>
+            
+            <!-- USD (Global) -->
+            <div id="usd-details" class="country-data" data-country="usd" style="display: none;">
+                <div class="detail-item">
+                    <!-- USD BASE -->
+                    <span class="detail-label">Monto Exacto a Transferir:</span>
+                    <span class="detail-value" id="usd-amount">USD 7.00</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Nro Cuenta (ABA):</span>
+                    <span class="detail-value" id="usd-id">1234567890 (021000021)</span>
+                    <button class="copy-button" onclick="copyText('usd-id')">Copiar Cuenta</button>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">SWIFT/BIC:</span>
+                    <span class="detail-value" id="usd-swift">ABCDEFGHIJ</span>
+                    <button class="copy-button" onclick="copyText('usd-swift')">Copiar SWIFT</button>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Banco:</span>
+                    <span class="detail-value">Chase Bank (US)</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Titular:</span>
+                    <span class="detail-value">VIP Global LLC</span>
+                </div>
+            </div>
+
+            <!-- EUR (Euro) -->
+            <div id="eur-details" class="country-data" data-country="eur" style="display: none;">
+                <div class="detail-item">
+                    <!-- EUR DINÁMICO -->
+                    <span class="detail-label">Monto Exacto a Transferir:</span>
+                    <span class="detail-value" id="eur-amount">EUR 6.99 (Cargando...)</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">IBAN:</span>
+                    <span class="detail-value" id="eur-id">ES9112345678901234567890</span>
+                    <button class="copy-button" onclick="copyText('eur-id')">Copiar IBAN</button>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Banco:</span>
+                    <span class="detail-value">Deutsche Bank (SIMULADO)</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Titular:</span>
+                    <span class="detail-value">VIP Access EU</span>
+                </div>
+            </div>
+            
+            <!-- MXN (México) -->
+            <div id="mxn-details" class="country-data" data-country="mxn" style="display: none;">
+                <div class="detail-item">
+                    <!-- MXN DINÁMICO -->
+                    <span class="detail-label">Monto Exacto a Transferir:</span>
+                    <span class="detail-value" id="mxn-amount">MXN 129.00 (Cargando...)</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">CLABE:</span>
+                    <span class="detail-value" id="mxn-id">646180123456789010</span>
+                    <button class="copy-button" onclick="copyText('mxn-id')">Copiar CLABE</button>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Banco:</span>
+                    <span class="detail-value">Banco Azteca (SIMULADO)</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Titular:</span>
+                    <span class="detail-value">VIP Access MX</span>
+                </div>
+            </div>
+
+            <!-- BRL (Brasil) -->
+            <div id="brl-details" class="country-data" data-country="brl" style="display: none;">
+                <div class="detail-item">
+                    <!-- BRL DINÁMICO -->
+                    <span class="detail-label">Monto Exacto a Transferir:</span>
+                    <span class="detail-value" id="brl-amount">BRL 34.99 (Cargando...)</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Pix Key (CNPJ/CPF):</span>
+                    <span class="detail-value" id="brl-id">12.345.678/0001-99</span>
+                    <button class="copy-button" onclick="copyText('brl-id')">Copiar Pix</button>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Banco:</span>
+                    <span class="detail-value">Banco do Brasil (SIMULADO)</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Titular:</span>
+                    <span class="detail-value">VIP Access BR</span>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Contenedor de Acciones -->
+        <div class="action-container">
+            <p>Una vez realizada la transferencia, haz clic para enviar tu comprobante.</p>
+            <a href="#" class="whatsapp-button" onclick="sendProof(event)">
+                <img src="https://i.ibb.co/7NXth2Wd/WhatsApp.png" alt="WhatsApp Icon">
+                Enviar Comprobante por WhatsApp
+            </a>
+        </div>
+        
+    </div>
+
+    <!-- Mensaje de Confirmación de Copiado -->
+    <div id="copy-confirmation" class="confirmation-message" style="display: none;">
+        ¡Copiado al portapapeles!
+    </div>
+
+    <!-- Link de Regreso Discreto -->
+    <div class="back-link">
+        <a href="#" onclick="history.back(); return false;">&laquo; Regresar atrás al formulario de datos</a>
+    </div>
+
+    <script>
+        // --- CONSTANTES ---
+        const USD_BASE_PRICE = 7.00; // El precio base en USD
+        const MAX_RETRIES = 5;
+        
+        // Objeto con los detalles de los países/monedas
+        const countryDataMap = {
+            'ars': { 
+                title: "Datos de Transferencia en Pesos Argentinos (ARS)",
+                copyId: 'ars-id',
+                copyText: 'CVU'
+            },
+            'usd': { 
+                title: "Datos de Transferencia Internacional (USD)",
+                copyId: 'usd-id',
+                copyText: 'Cuenta'
+            },
+            'eur': { 
+                title: "Datos de Transferencia en Euros (EUR)",
+                copyId: 'eur-id',
+                copyText: 'IBAN'
+            },
+            'mxn': { 
+                title: "Datos de Transferencia en Pesos Mexicanos (MXN)",
+                copyId: 'mxn-id',
+                copyText: 'CLABE'
+            },
+            'brl': { 
+                title: "Datos de Transferencia en Reales Brasileños (BRL - PIX)",
+                copyId: 'brl-id',
+                copyText: 'Pix Key'
+            }
+        };
+
+        // --- FUNCIONES DE CÁLCULO Y DISPLAY ---
+
+        /**
+         * Simula la llamada a la API para obtener tasas de cambio y actualiza los precios.
+         * En este entorno, la llamada a la API está bloqueada, por lo que usamos las tasas de respaldo.
+         */
+        async function fetchExchangeRatesAndRender() {
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const loadingText = document.getElementById('loading-text');
+
+            loadingText.textContent = 'Cargando tasas de cambio...';
+            loadingIndicator.style.display = 'block';
+            
+            // Tasas de cambio de respaldo (Fallback rates)
+            // Estas tasas se usarán ya que la llamada a la API falló con un error 401 persistente.
+            const FALLBACK_RATES = {
+                MXN: 18.00, // 1 USD = 18.00 MXN
+                EUR: 0.92,  // 1 USD = 0.92 EUR
+                BRL: 5.20   // 1 USD = 5.20 BRL
+            };
+
+            // Simulamos la espera para la carga, luego aplicamos los valores de respaldo
+            await new Promise(resolve => setTimeout(resolve, 500)); 
+
+            try {
+                // Forzamos el uso de las tasas de respaldo para evitar el error 401.
+                const rates = FALLBACK_RATES; 
+                
+                // Calculamos y formateamos precios
+                const prices = {
+                    'mxn': (rates.MXN * USD_BASE_PRICE).toFixed(2),
+                    'eur': (rates.EUR * USD_BASE_PRICE).toFixed(2),
+                    'brl': (rates.BRL * USD_BASE_PRICE).toFixed(2)
+                };
+                
+                // Actualizamos el DOM
+                document.getElementById('mxn-amount').textContent = `MXN ${prices.mxn}`;
+                document.getElementById('eur-amount').textContent = `EUR ${prices.eur}`;
+                document.getElementById('brl-amount').textContent = `BRL ${prices.brl}`;
+
+                // Ocultamos el indicador de carga
+                loadingIndicator.style.display = 'none';
+
+            } catch (error) {
+                // Este bloque solo se ejecutaría por errores internos de JavaScript, no por el 401.
+                console.error('Error interno al calcular las tasas de respaldo:', error);
+                loadingText.textContent = 'Error al calcular precios.';
+                loadingIndicator.style.backgroundColor = '#F8D7DA'; 
+                loadingIndicator.style.color = '#721C24';
+            }
+            
+            /*
+            // --- CÓDIGO DE API ORIGINAL COMENTADO PARA EVITAR ERROR 401 ---
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent`;
+            const userQuery = "Current exchange rates: 1 USD to MXN, 1 USD to EUR, 1 USD to BRL. Provide the response in JSON format with keys: 'MXN', 'EUR', and 'BRL'. Ensure all rates are positive numbers.";
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: { "MXN": { "type": "NUMBER" }, "EUR": { "type": "NUMBER" }, "BRL": { "type": "NUMBER" } }
+                    }
+                }
+            };
+            // Try/Catch y retries eliminados, reemplazados por el uso directo de FALLBACK_RATES.
+            */
+        }
+        
+        /**
+         * Función para cambiar los datos visibles al seleccionar una bandera.
+         * @param {string} country - El código del país ('ars', 'mxn', 'usd', etc.).
+         */
+        function selectCountry(country) {
+            // 1. Ocultar todos los bloques de detalles
+            document.querySelectorAll('.country-data').forEach(div => {
+                div.style.display = 'none';
+            });
+
+            // 2. Mostrar el bloque de detalles seleccionado
+            const activeDiv = document.getElementById(`${country}-details`);
+            if (activeDiv) {
+                activeDiv.style.display = 'block';
+            }
+
+            // 3. Actualizar el título
+            const title = document.getElementById('transfer-title');
+            if (title) {
+                title.textContent = countryDataMap[country].title;
+            }
+
+            // 4. Actualizar el estado 'active' de las banderas
+            document.querySelectorAll('.country-flag').forEach(button => {
+                button.classList.remove('active');
+            });
+            document.querySelector(`.country-flag[data-country="${country}"]`).classList.add('active');
+            
+            // Opcional: Si se selecciona una opción de "Ver más", colapsar el menú.
+            const container = document.getElementById('more-flags-container');
+            if (container.classList.contains('expanded')) {
+                 toggleMoreCountries();
+            }
+        }
+
+        /**
+         * Alterna la visibilidad de las opciones de país adicionales (funcionalidad plegable).
+         */
+        function toggleMoreCountries() {
+            const container = document.getElementById('more-flags-container');
+            const button = document.getElementById('toggle-countries-btn');
+            
+            container.classList.toggle('expanded');
+            
+            if (container.classList.contains('expanded')) {
+                // Expande forzando la altura para asegurar que todo el contenido es visible
+                container.style.maxHeight = container.scrollHeight + 50 + "px"; 
+                button.innerHTML = 'Ver menos opciones (-)';
+            } else {
+                // Colapsa
+                container.style.maxHeight = '0';
+                button.innerHTML = 'Ver más opciones (+)';
+            }
+        }
+
+
+        /**
+         * Función para copiar el texto de un elemento al portapapeles.
+         * @param {string} elementId - El ID del elemento que contiene el texto a copiar.
+         */
+        function copyText(elementId) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            const textToCopy = element.textContent.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showConfirmation();
+                    // Cambiar el texto del botón por un momento
+                    const copyButton = element.nextElementSibling;
+                    if (copyButton && copyButton.classList.contains('copy-button')) {
+                        const originalText = copyButton.textContent;
+                        copyButton.textContent = '¡Copiado!';
+                        setTimeout(() => {
+                            copyButton.textContent = originalText;
+                        }, 1500);
+                    }
+                } else {
+                    console.error('Fallo al intentar copiar el texto.');
+                }
+            } catch (err) {
+                console.error('Error al intentar usar document.execCommand:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * Muestra el mensaje de confirmación de copiado.
+         */
+        function showConfirmation() {
+            const confirmation = document.getElementById('copy-confirmation');
+            if (confirmation) {
+                confirmation.style.display = 'block';
+                setTimeout(() => {
+                    confirmation.style.opacity = 1;
+                }, 10);
+                
+                setTimeout(() => {
+                    confirmation.style.opacity = 0;
+                    setTimeout(() => confirmation.style.display = 'none', 500);
+                }, 2000);
+            }
+        }
+
+        /**
+         * Redirige a WhatsApp con un mensaje predefinido para enviar el comprobante.
+         */
+        function sendProof(event) {
+            event.preventDefault();
+
+            const activeCountryCode = document.querySelector('.country-flag.active').getAttribute('data-country').toUpperCase();
+            
+            // Reemplaza con el número de WhatsApp real del soporte
+            const phoneNumber = '54911xxxxxxxx'; 
+            
+            const message = `Hola, ya realicé la transferencia para el acceso a la Mega Biblioteca VIP, usando la opción de *${activeCountryCode}*. Adjunto mi comprobante de pago.`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+        }
+
+        // Inicializar la página: cargar tasas y seleccionar ARS
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchExchangeRatesAndRender();
+            selectCountry('ars');
+        });
+        
+    </script>
+</body>
+</html>

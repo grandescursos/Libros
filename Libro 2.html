@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grandes Cursos Digitales - Oferta Exclusiva</title>
+    <!-- Usando las fuentes del video: Oswald para títulos y Open Sans para texto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Oswald:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos Generales y Tipografía */
+        body {
+            font-family: 'Open Sans', sans-serif; 
+            margin: 0;
+            background-color: #000; /* Fondo negro como en el video */
+            color: #333;
+            line-height: 1.6;
+        }
+        .bg-white-content {
+            background-color: #f4f4f4; /* Suavizar el blanco del fondo */
+            padding: 0;
+        }
+        h1, h2, h3, .oswald {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Colores de Acento */
+        .color-rojo { color: #CC0000; }
+        .color-amarillo { color: #FFC300; }
+        .color-verde { color: #2ecc71; }
+        .bg-rojo { background-color: #CC0000; }
+        .bg-amarillo { background-color: #FFC300; }
+
+        /* NEW: Header para Logo (Arriba de la barra fija) */
+        .main-header {
+            background-color: #000; /* Fondo negro */
+            text-align: center;
+            padding: 10px 0;
+            z-index: 1001; /* Mayor que el sticky bar */
+        }
+        .header-logo {
+            max-height: 70px;
+            width: auto;
+            display: inline-block;
+        }
+        
+        /* ANIMACIÓN DE REBOTE (BOUNCE) */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) scale(1.0);
+            }
+            40% {
+                transform: translateY(-5px) scale(1.01); /* Sube un poco */
+            }
+            60% {
+                transform: translateY(-2px) scale(1.005);
+            }
+        }
+
+        /* BOTÓN CTA PRINCIPAL (LLAMATIVO GRANDE CON DEGRADE) */
+        .cta-button-general {
+            /* CAMBIO A UN DEGRADE MÁS LLAMATIVO (Rojo Vibrante a Amarillo/Naranja) */
+            background: linear-gradient(to bottom, #CC0000, #FFC300); /* Rojo principal a Amarillo */
+            color: #fff; /* Texto blanco para mayor impacto visual */
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Oswald', sans-serif;
+            animation: bounce 2s infinite; /* Aplicar animación de rebote */
+        }
+        /* EFECTO HOVER DE BOTONES (Detener rebote y hacer el efecto sutil) */
+        .cta-button-general:hover, .top-offer .offer-button:hover {
+            animation: none; /* Detener el rebote al hacer hover */
+            transform: translateY(-2px) scale(1.03); /* Escala ligeramente al hacer hover */
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6); /* Sombra más fuerte */
+            background: linear-gradient(to top, #CC0000, #FFC300); /* Invertir el degrade al hacer hover */
+        }
+        .cta-button-container {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        /* Bloque de Temporizador (Sticky Bar) - Fiel al video */
+        .top-offer {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #CC0000; /* Rojo principal */
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+            /* Cambios para ocultar al inicio y mostrar al hacer scroll */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+        }
+        .top-offer.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .top-offer-text {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+        /* Estilos generales para el bloque de cuenta regresiva */
+        .countdown-block {
+            padding: 10px 0;
+            text-align: center;
+        }
+        .countdown-and-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .countdown {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #000; /* Separadores negros */
+        }
+        .countdown-item {
+            background-color: #fff; /* Fondo blanco para números */
+            color: #000; 
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 1.4em;
+            font-weight: 900;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 35px;
+            height: 35px;
+        }
+        .separator {
+            font-size: 1.4em;
+            font-weight: 900;
+            color: #FFC300; /* Amarillo */
+        }
+        .top-offer .offer-button {
+            /* Aplicamos el degrade llamativo también a este botón */
+            background: linear-gradient(to bottom, #CC0000, #FFC300);
+            color: #fff; /* Texto blanco */
+            padding: 8px 20px;
+            font-size: 1em;
+            border-radius: 6px;
+            font-weight: 900;
+            transition: all 0.3s ease; /* Usamos 'all' para el hover general */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            animation: bounce 2s infinite; /* Aplicar animación de rebote */
+        }
+        /* Nota: El efecto hover de este botón está unificado con .cta-button-general:hover */
+
+        /* SECCIÓN 1: ÍNDICE DE LIBROS Y TEXTO INTRODUCTORIO */
+        .book-index-section {
+            padding-top: 50px; /* Espacio superior */
+            padding-bottom: 40px;
+            text-align: center;
+            background-color: #f4f4f4;
+            overflow: hidden; /* Importante para la animación del carrusel */
+        }
+
+        /* --- Estilos del Carrusel Animado --- */
+        .book-carousel-wrapper {
+            width: 100%;
+            overflow: hidden;
+            padding: 20px 0;
+            position: relative;
+            margin: 20px 0;
+        }
+        .book-carousel-track {
+            display: flex;
+            width: fit-content; /* Permite que el contenido desborde */
+            animation: scroll-books 30s linear infinite; /* Animación de 30s */
+        }
+        /* Definición de la animación: de derecha a izquierda */
+        @keyframes scroll-books {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } /* Mueve el 50% de la pista (que es una copia de sí misma) */
+        }
+        .book-mockup-item {
+            flex-shrink: 0;
+            width: 120px; /* Ancho fijo para cada libro */
+            margin-right: 20px; /* Espacio entre libros */
+            padding: 5px;
+            /* Usar el color de fondo general para que no se vea el marco blanco tan marcado */
+            background-color: #f4f4f4; 
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .book-mockup-img {
+            width: 100%;
+            height: 180px; /* Ajusta la altura para la proporción de libro */
+            object-fit: cover;
+            /* CAMBIO: Se remueve la opacidad para que los colores se vean más vivos */
+            display: block;
+        }
+        /* --- Fin Estilos del Carrusel Animado --- */
+        
+        .intro-text-block {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        .intro-text-block h3 {
+            font-size: 1.6em;
+            font-weight: 900;
+        }
+        .intro-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        .intro-list li {
+            text-align: left;
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        .intro-list li:before {
+            content: "✨"; 
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        
+        /* SECCIÓN 2: CARRUSEL CENTRAL Y TÍTULO DE IMPACTO */
+        .big-impact-section {
+            background-color: #000;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+            color: #fff;
+            overflow: hidden; /* Importante para el mockup */
+        }
+        .carousel-mockup {
+            /* Simula el carrusel de libros del video con un fondo de estantería */
+            min-height: 400px;
+            /* IMAGEN DE FONDO ACTUALIZADA */
+            background-image: url('https://i.ibb.co/Zz8YpNVb/20201013-manual-de-procedimientos-procesos-tecnicos-1280x720.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        .main-title-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3em;
+            font-weight: 900;
+            color: #FFC300; /* Amarillo */
+            line-height: 1;
+            margin: 10px 0;
+            text-transform: none; /* Dejar que el contenido decida mayúsculas */
+        }
+        .main-title-text small {
+            font-size: 0.5em;
+            display: block;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .impact-title-footer {
+            background-color: #000;
+            padding: 25px 10px;
+            font-size: 1.2em;
+            color: #fff;
+            line-height: 1.4;
+            font-weight: 700;
+            font-family: 'Open Sans', sans-serif;
+        }
+        .impact-title-footer p {
+            margin: 5px 0;
+        }
+        .impact-title-footer strong {
+            color: #FFC300;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2em;
+        }
+
+        /* SECCIÓN 3: MAPA / TABLA DE CONTENIDO */
+        .map-section {
+            background-color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .map-section h2 {
+            font-size: 1.8em;
+            color: #CC0000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .map-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .map-table th, .map-table td {
+            border: 1px solid #eee;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.95em;
+        }
+        .map-table th {
+            background-color: #CC0000;
+            color: #fff;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .map-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .map-table td:first-child {
+            font-weight: 700;
+            width: 30%;
+        }
+        .map-table td strong {
+            color: #CC0000;
+        }
+
+        /* SECCIÓN 4: OFERTA, STOCK Y PRECIO */
+        .offer-block {
+            text-align: center;
+            background-color: #000;
+            padding: 30px 20px;
+            color: #fff;
+        }
+        .offer-block h3 {
+            font-size: 1.8em;
+            color: #FFC300;
+            margin-bottom: 20px;
+        }
+        .stock-progress {
+            margin: 20px auto;
+            max-width: 400px;
+            background-color: #333;
+            border-radius: 20px;
+            height: 30px;
+            position: relative;
+            overflow: hidden;
+            font-weight: 700;
+            font-family: 'Oswald', sans-serif;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 90%; /* 90% vendido */
+            background: linear-gradient(to right, #CC0000, #f39c12);
+            position: relative;
+            text-align: left;
+            padding-left: 10px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+        }
+        .progress-text {
+            position: absolute;
+            right: 10px;
+            color: #fff;
+            z-index: 10;
+        }
+        .stock-message {
+            color: #CC0000;
+            font-weight: 700;
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Contenedor de Precios */
+        .price-box {
+            background-color: #fff;
+            color: #000;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 450px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .price-value-box {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .old-price {
+            font-size: 1.2em;
+            color: #888;
+            text-decoration: line-through;
+            font-weight: 400;
+        }
+        .discount-label {
+            background-color: #CC0000;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        /* ESTILOS DEL NUEVO PRECIO UNIFICADO */
+        .new-price-container {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 900;
+            color: #CC0000;
+            font-size: 3em; 
+            line-height: 1;
+            display: flex; 
+            justify-content: center;
+            align-items: baseline; /* Alinea por la base */
+        }
+        .new-price-container .currency,
+        .new-price-container .main-value {
+            font-size: 1em; /* Mismo tamaño que el contenedor principal (3em) */
+            line-height: 1;
+            color: #CC0000;
+        }
+        .new-price-container .decimals {
+            font-size: 0.5em; /* Reducimos el tamaño del .00 para darle jerarquía al precio entero */
+            color: #000;
+            font-weight: 700;
+        }
+
+        /* Botones de Pago */
+        .payment-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .payment-buttons a {
+            flex: 1;
+            max-width: 200px;
+            padding: 10px;
+            font-size: 0.9em;
+            font-weight: 700;
+            border-radius: 8px;
+            text-transform: none;
+            box-shadow: none;
+            animation: none; /* Los botones pequeños no tienen rebote para no sobrecargar */
+        }
+        .hotmart-button {
+            background-color: #ff5500;
+            color: #fff;
+        }
+        .payment-icons {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+        .payment-icons img {
+            height: 30px;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+
+        /* Iconos de Garantía */
+        .guarantee-icons {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 0;
+            background-color: #f4f4f4;
+            border-top: 5px solid #CC0000; /* Línea de separación */
+        }
+        .guarantee-item {
+            text-align: center;
+            max-width: 150px;
+        }
+        .guarantee-icon {
+            font-size: 3em;
+            color: #CC0000;
+            margin-bottom: 10px;
+        }
+        .guarantee-text {
+            font-size: 1.1em;
+            font-weight: 700;
+            font-family: 'Oswald', sans-serif;
+        }
+        .guarantee-description {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* SECCIÓN 5: COMPARACIÓN DE PACKS */
+        .comparison-section {
+            padding: 40px 20px;
+            text-align: center;
+            background-color: #fff;
+        }
+        .comparison-section h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2em;
+            color: #000;
+            margin-bottom: 40px;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+        }
+        .pack-column {
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .mega-pack {
+            border: 3px solid #CC0000;
+            background-color: #fcebeb;
+        }
+        .mega-pack h3 {
+            color: #CC0000;
+        }
+        .sin-pack {
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+        .sin-pack h3 {
+            color: #666;
+        }
+        .pack-features {
+            list-style: none;
+            padding: 0;
+        }
+        .pack-features li {
+            margin-bottom: 15px;
+            font-size: 1em;
+            position: relative;
+            padding-left: 25px;
+        }
+        .mega-pack li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-size: 1.1em;
+        }
+        .sin-pack li:before {
+            content: "❌";
+            position: absolute;
+            left: 0;
+            color: #CC0000;
+            font-size: 1.1em;
+        }
+        .pack-header-details {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .feature-title {
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* SECCIÓN 6: REGALOS / BONOS */
+        .gifts-section {
+            background-color: #f4f4f4;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .gifts-section h2 {
+            font-size: 1.8em;
+            color: #CC0000;
+            margin-bottom: 30px;
+            font-weight: 900;
+        }
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .gift-item {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .gift-image-mockup {
+            width: 80%;
+            height: 150px;
+            margin: 0 auto 10px;
+            background-color: #eee;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8em;
+            color: #666;
+            overflow: hidden;
+        }
+        .gift-image-mockup img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gift-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            font-family: 'Oswald', sans-serif;
+        }
+        .gift-value {
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        .gift-value span {
+            text-decoration: line-through;
+        }
+        .gift-free {
+            font-weight: 700;
+            color: #CC0000;
+            font-size: 1.2em;
+        }
+
+        /* SECCIÓN 7: PREGUNTAS FRECUENTES (FAQ) */
+        .faq-section {
+            padding: 40px 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+        .faq-section h2 {
+            font-size: 1.8em;
+            color: #000;
+            margin-bottom: 30px;
+        }
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .faq-item {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            text-align: left;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .faq-question {
+            padding: 15px 20px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        .faq-question:hover {
+            background-color: #eee;
+        }
+        .faq-icon {
+            font-size: 1.2em;
+            color: #CC0000;
+            transition: transform 0.3s;
+        }
+        .faq-icon.rotate {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            padding: 0 20px;
+            background-color: #fff;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+        }
+        .faq-answer.show {
+            max-height: 500px; /* Suficiente para expandirse */
+            padding: 15px 20px;
+        }
+        .faq-answer p {
+            margin: 0 0 10px 0;
+            color: #555;
+            font-size: 0.95em;
+        }
+        .faq-contact {
+            margin-top: 40px;
+            font-size: 1.1em;
+        }
+/* --- ESTILO PARA BOTÓN FLOTANTE DE WHATSAPP --- */
+.whatsapp-float {
+    position: fixed; /* Hace que el botón se quede en su sitio al hacer scroll */
+    width: 60px; /* Tamaño del botón */
+    height: 60px;
+    bottom: 30px; /* Distancia desde la parte inferior de la pantalla */
+    right: 30px; /* Distancia desde la parte derecha de la pantalla */
+    color: #FFF;
+    border-radius: 50%; /* Lo hace circular */
+    text-align: center;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Sombra sutil */
+    z-index: 9999; /* Asegura que esté por encima de todos los demás elementos */
+    /* Usamos flexbox para centrar la imagen perfectamente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.whatsapp-float img {
+    width: 90%; /* Ajusta la imagen al 90% del tamaño del botón */
+    height: 90%;
+    object-fit: contain; /* Asegura que la imagen se vea completa */
+}
+
+/* Efecto al pasar el mouse (opcional) */
+.whatsapp-float:hover {
+    transform: scale(1.1); /* Hace el botón ligeramente más grande */
+    transition: all 0.2s ease-in-out;
+}
+
+        /* Bloque Temporizador Final */
+        .final-cta-timer {
+            background-color: #000; /* Fondo oscuro para destacar la urgencia */
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 3px solid #FFC300;
+        }
+        .final-cta-timer h3 {
+            font-size: 1.5em;
+            color: #CC0000;
+            margin-bottom: 15px;
+        }
+        .final-cta-timer .countdown {
+            margin-bottom: 20px;
+        }
+        .final-cta-timer .countdown-item {
+            font-size: 1.6em;
+            min-width: 40px;
+            height: 40px;
+        }
+
+        /* NEW: Footer Section */
+        .main-footer {
+            background-color: #000;
+            color: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9em;
+            border-top: 5px solid #CC0000;
+        }
+        .footer-logo {
+            max-height: 50px;
+            width: auto;
+            margin-bottom: 10px;
+        }
+        .footer-company {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #FFC300;
+            font-family: 'Oswald', sans-serif;
+        }
+        .footer-copy {
+            color: #ccc;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .countdown-and-button {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .countdown-item {
+                font-size: 1.2em;
+                min-width: 30px;
+                height: 30px;
+            }
+            .top-offer-text {
+                font-size: 0.9em;
+            }
+            .top-offer .offer-button {
+                font-size: 0.9em;
+                padding: 6px 15px;
+            }
+            .book-carousel-track {
+                animation-duration: 20s; /* Más rápido en móvil */
+            }
+            .book-mockup-item {
+                 width: 100px; 
+            }
+            .faq-grid, .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            .payment-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .payment-buttons a {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NEW: Encabezado Principal para el Logo -->
+    <div class="main-header">
+        <img src="https://i.ibb.co/pjHCxxgX/Dise-o-sin-t-tulo.png" alt="Grandes Cursos Digitales Logo" class="header-logo">
+    </div>
+
+    <!-- Bloque de Temporizador Fijo (Sticky Top Bar) - INVISIBLE AL INICIO -->
+    <div class="top-offer" id="sticky-timer">
+        <div class="top-offer-text">
+            LA OFERTA DEL 75% DE DESCUENTO VENCE HOY: <span id="end-date-top">26 DE SEPTIEMBRE DE 2025</span>
+        </div>
+        <div class="countdown-and-button">
+            <!-- REDIRIGIDO A CHECKOUT.HTML -->
+            <a href="checkout.html" class="offer-button">OBTENER OFERTA</a>
+            <div class="countdown" id="countdown-top">
+                <span data-target="hours" class="countdown-item">00</span>
+                <span class="separator">:</span>
+                <span data-target="minutes" class="countdown-item">00</span>
+                <span class="separator">:</span>
+                <span data-target="seconds" class="countdown-item">00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="bg-white-content" id="main-content-start">
+        <!-- SECCIÓN 1: ÍNDICE DE LIBROS Y TEXTO INTRODUCTORIO -->
+        <div class="book-index-section">
+            <div class="container">
+                
+                <!-- Carrusel de Libros Animado (Bucle Infinito) -->
+                <div class="book-carousel-wrapper">
+                    <div class="book-carousel-track">
+                        <!-- 1. Contenido principal (10 libros de ejemplo) -->
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/xt2SHQ62/D-NQ-NP-2-X-779689-MLA82458457105-022025-F.jpg" onerror="this.onerror=null;this.src='https://placehold.co/120x180/CC0000/fff?text=El+Poder+Sin+Límites';" alt="El poder sin límites" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/v4T4pzmw/712219-99aac331f24a50e13417277018803978-1024-1024.jpg" onerror="this.onerror=null;this.src='https://placehold.co/120x180/CC0000/fff?text=Libro+1';" alt="Padre Rico Padre Pobre" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/LXtjKhTz/D-NQ-NP-2-X-940457-MLA54008550519-022023-F.jpg" alt="D-NQ-NP-2-X-940457-MLA54008550519-022023-F" border="0" onerror="this.onerror=null;this.src='https://placehold.co/120x180/CC0000/fff?text=Libro+1';" alt="Padre Rico Padre Pobre" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/Wp63qQmr/D-NQ-NP-2-X-728308-MLU74302287227-012024-F.jpg" alt="D-NQ-NP-2-X-728308-MLU74302287227-012024-F" border="0" alt="Mindset" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/fzX56mYp/D-NQ-NP-2-X-804453-MLU73121253169-112023-F.jpg" alt="D-NQ-NP-2-X-804453-MLU73121253169-112023-F" border="0" alt="El Efecto Compuesto" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/7JNVWbRC/D-NQ-NP-2-X-923424-MLA93078465384-092025-F.jpg" alt="D-NQ-NP-2-X-923424-MLA93078465384-092025-F" border="0" alt="Deja de ser tú" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/xcxbDyG/D-NQ-NP-2-X-990306-MLU73416167223-122023-F.jpg" alt="D-NQ-NP-2-X-990306-MLU73416167223-122023-F" border="0" alt="Secretos del Millonario" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/xK5ypcDB/D-NQ-NP-2-X-942529-MLU72522555466-102023-F.jpg" alt="D-NQ-NP-2-X-942529-MLU72522555466-102023-F" border="0" alt="Querida Mamá" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/NnGBTkzh/D-NQ-NP-2-X-711325-MLA80775079799-112024-F.jpg" alt="D-NQ-NP-2-X-711325-MLA80775079799-112024-F" border="0" alt="Sin miedo" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/0Rz7dXXK/D-NQ-NP-2-X-628677-MLU77499443016-072024-F.jpg" alt="D-NQ-NP-2-X-628677-MLU77499443016-072024-F" border="0" alt="7 Leyes" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/MxPhw4nJ/D-NQ-NP-2-X-924421-MLA84940833807-052025-F.jpg" alt="D-NQ-NP-2-X-924421-MLA84940833807-052025-F" border="0" alt="Hábitos atómicos" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/wNDdGqSY/D-NQ-NP-2-X-783962-MLU74449786926-022024-F.jpg" alt="D-NQ-NP-2-X-783962-MLU74449786926-022024-F" border="0" alt="Vendes o Vendes" class="book-mockup-img"></div>
+                        
+                        <!-- 2. Copia del contenido para el efecto de bucle infinito -->
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/xt2SHQ62/D-NQ-NP-2-X-779689-MLA82458457105-022025-F.jpg" onerror="this.onerror=null;this.src='https://placehold.co/120x180/CC0000/fff?text=El+Poder+Sin+Límites';" alt="El poder sin límites" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/v4T4pzmw/712219-99aac331f24a50e13417277018803978-1024-1024.jpg" onerror="this.onerror=null;this.src='https://placehold.co/120x180/CC0000/fff?text=Libro+1';" alt="Padre Rico Padre Pobre" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/LXtjKhTz/D-NQ-NP-2-X-940457-MLA54008550519-022023-F.jpg" alt="D-NQ-NP-2-X-940457-MLA54008550519-022023-F" border="0" alt="Un pequeño empujón" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/Wp63qQmr/D-NQ-NP-2-X-728308-MLU74302287227-012024-F.jpg" alt="D-NQ-NP-2-X-728308-MLU74302287227-012024-F" border="0" alt="Mindset" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/fzX56mYp/D-NQ-NP-2-X-804453-MLU73121253169-112023-F.jpg" alt="D-NQ-NP-2-X-804453-MLU73121253169-112023-F" border="0" alt="El Efecto Compuesto" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/7JNVWbRC/D-NQ-NP-2-X-923424-MLA93078465384-092025-F.jpg" alt="D-NQ-NP-2-X-923424-MLA93078465384-092025-F" border="0" alt="Deja de ser tú" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/xcxbDyG/D-NQ-NP-2-X-990306-MLU73416167223-122023-F.jpg" alt="D-NQ-NP-2-X-990306-MLU73416167223-122023-F" border="0" alt="Secretos del Millonario" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/xK5ypcDB/D-NQ-NP-2-X-942529-MLU72522555466-102023-F.jpg" alt="D-NQ-NP-2-X-942529-MLU72522555466-102023-F" border="0" alt="Querida Mamá" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/NnGBTkzh/D-NQ-NP-2-X-711325-MLA80775079799-112024-F.jpg" alt="D-NQ-NP-2-X-711325-MLA80775079799-112024-F" border="0" alt="Sin miedo" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/0Rz7dXXK/D-NQ-NP-2-X-628677-MLU77499443016-072024-F.jpg" alt="D-NQ-NP-2-X-628677-MLU77499443016-072024-F" border="0" alt="7 Leyes" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/MxPhw4nJ/D-NQ-NP-2-X-924421-MLA84940833807-052025-F.jpg" alt="D-NQ-NP-2-X-924421-MLA84940833807-052025-F" border="0" alt="Hábitos atómicos" class="book-mockup-img"></div>
+                        <div class="book-mockup-item"><img src="https://i.ibb.co/wNDdGqSY/D-NQ-NP-2-X-783962-MLU74449786926-022024-F.jpg" alt="D-NQ-NP-2-X-783962-MLU74449786926-022024-F" border="0" alt="Vendes o Vendes" class="book-mockup-img"></div>
+                    </div>
+                </div>
+                <!-- Fin Carrusel Animado -->
+
+                <div class="intro-text-block">
+                    <h3 class="color-rojo">✨ Descubre el Secreto que los Líderes Usan para Alcanzar el Éxito ✨</h3>
+                    <ul class="intro-list">
+                        <li>¿Te parece que tu verdadero potencial se queda en ideas sin ejecutar?</li>
+                        <li>¿Te abruma la avalancha de libros de superación y no sabes cuál elegir?</li>
+                        <li>¿Cada título de éxito te cuesta una fortuna y tu presupuesto se agota?</li>
+                        <li>¿El tiempo vuela y aún te sientes atascado en el mismo punto?</li>
+                    </ul>
+                    <p style="font-size: 1.1em; font-weight: 600;"><strong>Imagina tener al alcance de tu mano</strong> las estrategias y enseñanzas que ya transformaron la vida de los más grandes: **guiadas, condensadas y listas para aplicar desde hoy.**</p>
+                    <p style="font-size: 1.2em; font-weight: 700; color: #2ecc71;"➡️ Da el paso y accede al conocimiento de élite que impulsa a los triunfadores. ¡Tu próximo nivel te espera!</p>
+
+                    <h3 class="color-rojo" style="margin-top: 30px;">📚 Biblioteca 360°: +30,000 Recursos PDF, ePub y Audiolibros 🎧</h3>
+                    
+                    <div style="text-align: left; padding: 20px;">
+                        <ul class="intro-list" style="margin-top: 0; margin-bottom: 0;">
+                            <li>Audiolibros MP3 para aprender mientras te mueves</li>
+                            <li>Libros PDF y ePub con estrategias prácticas y enseñanzas profundas</li>
+                            <li>Acceso 24/7 desde cualquier dispositivo, sin límites ni esperas</li>
+                        </ul>
+                    </div>
+
+                    <p style="font-size: 1.1em; font-weight: 600;">Esta no es una simple colección: es tu **plano de ruta** hacia el éxito personal y profesional. Cada recurso está seleccionado para acelerar tu crecimiento, ayudarte a superar bloqueos y encender tu pasión.</p>
+
+                    <p style="font-size: 1.2em; font-weight: 700; color: #CC0000;">🎯 Tu transformación comienza hoy. Haz clic y desbloquea el conocimiento que abrirá puertas, inspirará acciones y te llevará un paso más cerca de la vida que siempre has soñado.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: CARRUSEL CENTRAL Y TÍTULO DE IMPACTO -->
+        <div class="big-impact-section" id="impact-section">
+            <div class="carousel-mockup">
+                <!-- Se ha eliminado la imagen circular. El enfoque es ahora el título y el fondo. -->
+                
+                <h1 class="main-title-text">
+                    <small>DESCUBRE EL CAMINO HACIA TU MEJOR</small>
+                    VERSIÓN CON LA BIBLIOTECA DEFINITIVA DE SABIDURÍA Y ENCIENDE TU PODER INTERIOR
+                </h1>
+                <!-- Simulación del logo VIP -->
+                <div style="color: #FFC300; font-size: 4em; font-weight: 900; font-family: 'Oswald', sans-serif; line-height: 1;">
+                    VIP
+                </div>
+            </div>
+            
+            <div class="impact-title-footer">
+                <p>Descubre todo lo que necesitas en un solo lugar: nuestra biblioteca está organizada en secciones pensadas para impulsar cada dimensión de tu vida. Elige tu camino y comienza a transformar tus metas en logros:</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: MAPA / TABLA DE CONTENIDO -->
+        <div class="map-section">
+            <div class="container">
+                <h2>⭐ Tu Mapa Hacia el Éxito y el Crecimiento Personal ⭐</h2>
+                <table class="map-table">
+                    <thead>
+                        <tr>
+                            <th>Categoría</th>
+                            <th>Contenido</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>✨ Desarrollo Personal & Mentalidad</td>
+                            <td>Estrategias para derribar <strong>barreras</strong>, fortalecer tu <strong>confianza</strong> y desbloquear tu <strong>máximo potencial</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>🔮 Manifestación & Ley de Atracción</td>
+                            <td>Métodos probados para <strong>diseñar tu realidad</strong> y atraer <strong>prosperidad, éxito y abundancia</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>🧠 Mentalidad de Éxito</td>
+                            <td>Hábitos <strong>ganadores</strong> y enfoque mental para mantenerte <strong>disciplinado</strong> y alcanzar tus <strong>objetivos</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>🧘 Estolicismo & Filosofía de Vida</td>
+                            <td>Sabiduría milenaria para cultivar <strong>resiliencia, serenidad y autodisciplina</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>🤝 Liderazgo & Persuasión</td>
+                            <td>Técnicas para <strong>influir con integridad</strong>, inspirar equipos y <strong>liderar con impacto</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>🚀 Emprendimiento & Negocios</td>
+                            <td>Estrategias para <strong>lanzar, escalar y monetizar</strong> proyectos hasta alcanzar la <strong>libertad financiera</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>💖 Mujer Empoderada</td>
+                            <td>Lecturas para <strong>potenciar tu voz</strong>, <strong>reforzar tu autoestima</strong> y abrir caminos al <strong>éxito femenino</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>💪 Hombre Alfa & Atracción</td>
+                            <td>Consejos para proyectar <strong>seguridad, carisma y magnetismo</strong> personal personal en cualquier entorno.</td>
+                        </tr>
+                        <tr>
+                            <td>🎭 Psicología Oscura & Persuasión</td>
+                            <td>Descubre los <strong>secretos de la influencia</strong> para protegerte y usarlos con <strong>sabiduría</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>📘 Guías Prácticas & Dummies</td>
+                            <td>Explicaciones <strong>claras y directas</strong> para dominar <strong>habilidades esenciales</strong> sin complicaciones.</td>
+                        </tr>
+                        <tr>
+                            <td>🧘‍♀️ Yoga & Bienestar Integral</td>
+                            <td>Recursos para <strong>equilibrar cuerpo y mente</strong> con yoga, meditación y <strong>autocuidado</strong>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p style="text-align: center; margin-top: 30px; font-weight: 700;">
+                    Y esto es solo el comienzo... Nuestra biblioteca incluye <strong>docenas de categorías adicionales</strong> que abarcan desde tecnología, salud y espiritualidad, hasta educación financiera y crecimiento personal.
+                </p>
+                <p style="text-align: center; font-size: 1.1em; color: #CC0000; font-weight: 700;">
+                    ¡Un universo de conocimiento ilimitado te espera para transformar cada área de tu vida!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 4: OFERTA, STOCK Y PRECIO (Fondo Negro) -->
+    <div class="offer-block" id="buy-section">
+        <div class="container">
+            <h3>💎 Una Inversión, Tu Transformación Para Siempre</h3>
+            
+            <p style="font-size: 1.2em; font-weight: 700; color: #fff;">
+                💰 Disfruta de <strong class="color-amarillo">acceso ilimitado de por vida</strong> a nuestra biblioteca completa <br>
+                🔥 Todas las novedades y futuras actualizaciones <strong class="color-amarillo">sin costos extra</strong> <br>
+                🚫 Sin suscripciones, sin sorpresas: paga una sola vez y concentra tu energía en crecer.
+            </p>
+
+            <h2 style="font-size: 2em; margin-top: 30px; color: #fff;">¡Activa Hoy Mismo tu Kit de Transformación Personal!</h2>
+
+            <div style="display: flex; justify-content: center; gap: 40px; margin: 30px 0; flex-wrap: wrap;">
+                <div>
+                    <span style="font-size: 2.5em; font-weight: 900; color: #2ecc71;">+15,000</span>
+                    <p style="font-family: 'Oswald', sans-serif; font-size: 1.2em; margin: 5px 0 0 0;">EBOOKS</p>
+                    <p style="font-size: 0.9em; color: #ccc;">PDF / EPUB</p>
+                </div>
+                <div>
+                    <span style="font-size: 2.5em; font-weight: 900; color: #2ecc71;">+1,000</span>
+                    <p style="font-family: 'Oswald', sans-serif; font-size: 1.2em; margin: 5px 0 0 0;">AUDIOLIBROS</p>
+                    <p style="font-size: 0.9em; color: #ccc;">MP3</p>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <span style="font-size: 2em; font-weight: 900; color: #FFC300; display: block;">ACCESO 24/7</span>
+                <span style="font-size: 1em; color: #fff;">DESDE CUALQUIER DISPOSITIVO, SIN LÍMITOS.</span>
+            </div>
+            
+            <div class="price-box">
+                <p class="old-price">Todo este contenido está valuado en más de ARS<span style="text-decoration: line-through;">37102.24</span></p>
+                <p class="cta-price-header" style="color: #000; font-size: 1.5em; font-weight: 700;">¡Invierte en ti mismo y transforma tu vida!</p>
+                
+                <div class="discount-label">⚡ ¡75% de DESCUENTO! ⚡</div>
+
+                <!-- PRECIO MODIFICADO: ARS y 9900 ahora tienen el mismo gran tamaño -->
+                <div class="new-price-container">
+                    <span class="currency oswald">ARS</span>
+                    <span id="final-price" class="main-value oswald">9900</span>
+                    <span class="decimals oswald">.00</span>
+                </div>
+                
+                <p style="color: #CC0000; font-weight: 700; margin-top: 15px; font-size: 1.1em;">
+                    ⚠️ Aprovecha el descuento exclusivo antes de que se agoten los <strong class="color-rojo">últimos lugares</strong>. ⚠️
+                </p>
+
+                <!-- ÚNICO BOTÓN CTA GRANDE CON DEGRADE -->
+                <div class="cta-button-container" style="padding: 20px 0;">
+                    <!-- REDIRIGIDO A CHECKOUT.HTML -->
+                    <a href="checkout.html" class="cta-button-general" style="font-size: 1.4em; padding: 18px 40px;">
+                        SÍ, QUIERO ACCESO ILIMITADO A LA BIBLIOTECA
+                    </a>
+                </div>
+                
+                <!-- TEXTO ACTUALIZADO DE MEDIOS DE PAGO -->
+                <p style="font-size: 1em; color: #000; font-weight: 700; margin-top: 20px;">
+                    Aceptamos <strong class="color-rojo">Mercado Pago, Transferencia Bancaria</strong> y todas las tarjetas de crédito/débito <strong class="color-rojo">(Visa, Mastercard, etc.)</strong>
+                </p>
+
+                <div class="payment-icons">
+                    <!-- Iconos de pago simulados actualizados para reflejar los métodos mencionados -->
+                    <img src="https://placehold.co/60x30/f4f4f4/333?text=VISA" alt="Visa">
+                    <img src="https://placehold.co/60x30/f4f4f4/333?text=Mastercard" alt="Mastercard">
+                    <img src="https://placehold.co/60x30/f4f4f4/333?text=M+Pago" alt="Mercado Pago">
+                    <img src="https://placehold.co/60x30/f4f4f4/333?text=Transfer" alt="Transferencia Bancaria">
+                    <img src="https://placehold.co/60x30/f4f4f4/333?text=AMEX" alt="Amex">
+                    <img src="https://placehold.co/60x30/f4f4f4/333?text=Diners" alt="Diners">
+                </div>
+            </div>
+
+            <!-- STOCK RESTANTE (Parte vista en el video) -->
+            <div style="color: #fff; margin-top: 40px; font-weight: 700;">
+                <h3 style="color: #fff; font-size: 1.5em;">🔥 ¡CUPOS VOLANDO! 90% vendidos 🔥</h3>
+                <p style="font-size: 1.2em; color: #FFC300;">¡Solo quedan 10 con descuento!</p>
+                <div class="stock-progress">
+                    <div class="progress-bar">
+                        90% VENDIDO
+                    </div>
+                    <div class="progress-text">
+                        Últimos 10 lugares
+                    </div>
+                </div>
+                <p class="stock-message">Aprovecha el descuento exclusivo antes de que se agoten 🚀</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE GARANTÍA/SEGURIDAD (Fondo Blanco) -->
+    <div class="guarantee-icons container">
+        <div class="guarantee-item">
+            <!-- SVG de Candado para Compra Segura -->
+            <span class="guarantee-icon">&#128274;</span> 
+            <p class="guarantee-text color-rojo">Compra<br>SEGURA</p>
+        </div>
+        <div class="guarantee-item">
+            <!-- SVG de Documento Revisado -->
+            <span class="guarantee-icon">&#128196;</span>
+            <p class="guarantee-text color-rojo">Producto 100%<br>REVISADO</p>
+        </div>
+        <div class="guarantee-item">
+            <!-- SVG de Huella Dactilar para Datos -->
+            <span class="guarantee-icon">&#128073;</span>
+            <p class="guarantee-text color-rojo">Datos 100%<br>PROTEGIDOS</p>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 5: COMPARACIÓN DE PACKS (Fondo Blanco) -->
+    <div class="comparison-section">
+        <div class="container">
+            <h2>En 30 días: <span class="color-rojo">Con Mega Pack</span> vs <span style="color:#666">Sin Mega Pack</span></h2>
+            <p style="margin-bottom: 30px; font-weight: 600; color: #666;">15,000+ PDFs · 15,000 ePub · 1,000 audiolibros + 8 bonos.</p>
+            
+            <div class="comparison-grid">
+                <div class="pack-column mega-pack">
+                    <h3>✅ Con Mega Pack</h3>
+                    <ul class="pack-features">
+                        <li>
+                            <span class="feature-title">Mucha variedad:</span>
+                            <span class="pack-header-details">15,000+ PDF · 15,000 ePub · 1,000 MP3</span>
+                            <p>Autoayuda, Dinero, Ventas, Emprendimiento, Liderazgo y más.</p>
+                        </li>
+                        <li>
+                            <span class="feature-title">Audiolibros:</span>
+                            <p>Avanza cada día. Escucha en el coche, en el gym o en casa.</p>
+                        </li>
+                        <li>
+                            <span class="feature-title">Comunidad VIP:</span>
+                            <p>Grupo privado de WhatsApp para apoyo y constancia.</p>
+                        </li>
+                        <li>
+                            <span class="feature-title">Bono Joe Dispenza:</span>
+                            <p>Libros, audios, meditaciones y talleres en video.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pack-column sin-pack">
+                    <h3>❌ Sin Mega Pack</h3>
+                    <ul class="pack-features">
+                        <li>
+                            <span class="feature-title">Poca variedad:</span>
+                            <p>1–3 libros sueltos. Cuesta encontrar algo que te motive.</p>
+                        </li>
+                        <li>
+                            <span class="feature-title">Sin audiolibros:</span>
+                            <p>Menos tiempo de lectura al día.</p>
+                        </li>
+                        <li>
+                            <span class="feature-title">Sin comunidad:</span>
+                            <p>Es fácil dejarlo para después.</p>
+                        </li>
+                        <li>
+                            <span class="feature-title">Sin los bonos:</span>
+                            <p>No tienes Lectura Rápida, Manifestación, Sagas ni el contenido de Joe Dispenza.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <p style="margin-top: 40px; font-size: 1.1em; font-weight: 700;">
+                <strong class="color-rojo">¡ATENCIÓN, VISIONARIO!</strong> 🎉
+            </p>
+            <p style="font-weight: 600;">
+                La oportunidad que estabas esperando está aquí y vuela rápido. <br>
+                Con un <strong>75% de descuento exclusivo</strong>, abrimos solo **100 plazas** para acceder de por vida a nuestra biblioteca digital:
+            </p>
+            
+            <ul class="intro-list" style="max-width: 400px; margin: 20px auto; font-size: 1.1em;">
+                <li>Miles de libros</li>
+                <li>Audios motivadores</li>
+                <li>Recursos que cambiarán tu vida</li>
+            </ul>
+
+            <p style="font-size: 1.1em; color: #CC0000; font-weight: 700;">
+                👉 No dejes que el "quizá mañana" te detenga. <br>
+                Se parte de los primeros 100 y enciende tu transformación hoy.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- SECCIÓN 6: REGALOS / BONOS (Fondo Gris/Negro) -->
+    <div class="gifts-section">
+        <div class="container">
+            <h2 style="color: #000;">🎁 Si adquieres esta <strong class="color-rojo">biblioteca digital</strong> ahora mismo, recibirás además estos valiosos regalos que potenciarán tus resultados.</h2>
+            
+            <div class="gift-grid">
+                <!-- Regalo 1 -->
+                <div class="gift-item">
+                    <div class="gift-image-mockup">
+                        <img src="https://i.ibb.co/rKmFJxs9/padre-hijo-andando-768x480.jpg" alt="padre-hijo-andando-768x480" border="0" onerror="this.onerror=null;this.src='https://placehold.co/200x150/000/fff?text=Pack';" alt="Pack 8 Películas">
+                    </div>
+                    <p class="gift-title">Pack 8 Películas para Inspirarte</p>
+                    <p class="gift-value">Valor: <span>50 USD</span> Hoy:</p>
+                    <p class="gift-free">GRATIS</p>
+                </div>
+                <!-- Regalo 2 -->
+                <div class="gift-item">
+                    <div class="gift-image-mockup">
+                        <img src="https://i.ibb.co/gML5PLRc/portada-curso-de-lectura-mesa-de-trabajo-1-686d9232cee6c-thumbnail.png" alt="portada-curso-de-lectura-mesa-de-trabajo-1-686d9232cee6c-thumbnail" border="0" onerror="this.onerror=null;this.src='https://placehold.co/200x150/FFC300/000?text=Curso';" alt="Curso Lectura Rápida">
+                    </div>
+                    <p class="gift-title">Curso Lectura Rápida</p>
+                    <p class="gift-value">Valor: <span>15 USD</span> Hoy:</p>
+                    <p class="gift-free">GRATIS</p>
+                </div>
+                <!-- Regalo 3 -->
+                <div class="gift-item">
+                    <div class="gift-image-mockup">
+                        <img src="https://i.ibb.co/20qCpg1S/ab6765630000ba8a6db427335ae46ce919e50c40.jpg" alt="ab6765630000ba8a6db427335ae46ce919e50c40" border="0" onerror="this.onerror=null;this.src='https://placehold.co/200x150/CC0000/fff?text=Colección';" alt="Mega Colección Joe Dispenza">
+                    </div>
+                    <p class="gift-title">Mega Coleccion de Joe Dispenza (Libros, Meditacio nes, Talleres y más)</p>
+                    <p class="gift-value">Valor: <span>50 USD</span> Hoy:</p>
+                    <p class="gift-free">GRATIS</p>
+                </div>
+                <!-- Regalo 4 -->
+                <div class="gift-item">
+                    <div class="gift-image-mockup">
+                        <img src="https://i.ibb.co/ZRBjNqCS/libros-lava-cerebro.jpg" alt="libros-lava-cerebro" border="0" onerror="this.onerror=null;this.src='https://placehold.co/200x150/0000FF/fff?text=Manif';" alt="Libros de Manifestación">
+                    </div>
+                    <p class="gift-title">Libros de Manifestación</p>
+                    <p class="gift-value">Valor: <span>30 USD</span> Hoy:</p>
+                    <p class="gift-free">GRATIS</p>
+                </div>
+                <!-- Regalo 5 -->
+                <div class="gift-item">
+                    <div class="gift-image-mockup">
+                        <img src="https://i.ibb.co/jvdWXdS3/Captura-de-pantalla-2025-09-27-175154.png" alt="Captura-de-pantalla-2025-09-27-175154" border="0" onerror="this.onerror=null;this.src='https://placehold.co/200x150/008000/fff?text=Est';" alt="Libros de Estoicismo">
+                    </div>
+                    <p class="gift-title">Libros de Estoicismo</p>
+                    <p class="gift-value">Valor: <span>25 USD</span> Hoy:</p>
+                    <p class="gift-free">GRATIS</p>
+                </div>
+                <!-- Regalo 6 -->
+                <div class="gift-item">
+                    <div class="gift-image-mockup">
+                        <img src="https://i.ibb.co/n8QBJPvc/98.webp" alt="98" border="0" onerror="this.onerror=null;this.src='https://placehold.co/200x150/FF6600/fff?text=WA';" alt="Comunidad WhatsApp">
+                    </div>
+                    <p class="gift-title">Comunidad Whatsapp</p>
+                    <p class="gift-value">Valor: <span>10 USD</span> Hoy:</p>
+                    <p class="gift-free">GRATIS</p>
+                </div>
+                <!-- Regalo 7 -->
+                <div class="gift-item">
+                    <div class="gift-image-mockup">
+                        <img src="https://i.ibb.co/JjfZK6Lv/Mente-sana-en-cuerpo-sano-y-la-alimentacion-balanceada-Conave.jpg" alt="Mente-sana-en-cuerpo-sano-y-la-alimentacion-balanceada-Conave" border="0" onerror="this.onerror=null;this.src='https://placehold.co/200x150/190031/fff?text=Mente';" alt="Curso Mente Sana, Cuerpo Sano">
+                    </div>
+                    <p class="gift-title">Curso "Mente Sana, Cuerpo Sano"</p>
+                    <p class="gift-value">Valor: <span>20 USD</span> Hoy:</p>
+                    <p class="gift-free">GRATIS</p>
+                </div>
+                <!-- Regalo 8 -->
+                <div class="gift-item">
+                    <div class="gift-image-mockup">
+                        <img src="https://i.ibb.co/9mgNB5W8/l-0b70bf48f748cbb8926c87ebf962be8f.jpg" alt="l-0b70bf48f748cbb8926c87ebf962be8f" border="0" onerror="this.onerror=null;this.src='https://placehold.co/200x150/CC0000/fff?text=Money';" alt="Optimiza tu Dinero en 5 Pasos">
+                    </div>
+                    <p class="gift-title">Optimiza tu Dinero en 5 Pasos (Curso)</p>
+                    <p class="gift-value">Valor: <span>30 USD</span> Hoy:</p>
+                    <p class="gift-free">GRATIS</p>
+                </div>
+                <!-- Regalo 9 -->
+                <div class="gift-item">
+                    <div class="gift-image-mockup">
+                        <img src="https://i.ibb.co/S4C2TH8k/Captura-de-pantalla-2025-09-27-175218.png" alt="Captura-de-pantalla-2025-09-27-175218" border="0" onerror="this.onerror=null;this.src='https://placehold.co/200x150/000000/fff?text=Sagas';" alt="Sagas Completas">
+                    </div>
+                    <p class="gift-title">Sagas Completas</p>
+                    <p class="gift-value">Valor: <span>30 USD</span> Hoy:</p>
+                    <p class="gift-free">GRATIS</p>
+                </div>
+                <!-- Testimonios y Comunidad VIP (como se ve en el video) -->
+                <div class="gift-item" style="grid-column: span 1 / auto;">
+                    <p class="gift-title">Testimonios</p>
+                    <div class="gift-image-mockup" style="height: 100px;">
+                        
+                    </div>
+                </div>
+                <div class="gift-item" style="grid-column: span 1 / auto;">
+                    <p class="gift-title">Comunidad ad VIP</p>
+                    <div class="gift-image-mockup" style="height: 100px;">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECCIÓN 7: PREGUNTAS FRECUENTES (FAQ) -->
+    <div class="faq-section">
+        <div class="container">
+            <h2>PREGUNTAS FRECUENTES:</h2>
+            <div class="faq-grid">
+                <!-- Columna Izquierda -->
+                <div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            ¿Cómo accedo al contenido después de la compra?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Una vez que completes el pago, obtendrás acceso <strong>instantáneo</strong> al contenido en Google Drive y contarás con soporte continuo a través de WhatsApp.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            ¿Cómo puedo estar seguro de que recibiré acceso?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Queremos que tengas <strong>total confianza al comprar</strong>. Si realmente estás interesado en adquirir el producto, te ofrecemos una opción especial: puedes <strong>acceder primero a nuestro grupo VIP de WhatsApp</strong>, donde verás a más personas que ya compraron y podrás resolver tus dudas con tranquilidad antes de hacer tu pago. Esta opción es solo para personas realmente interesadas. ¡Si quieres aprovecharla, envíanos un mensaje por WhatsApp. <strong>¡Estamos aquí para ayudarte!</strong></p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            ¿El pago es seguro?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>En nuestra tienda, tu seguridad es nuestra prioridad. Todos los pagos se procesan de manera segura a través de <strong>Stripe</strong>, una de las plataformas de pago más confiables y utilizadas a nivel mundial. Stripe cuenta con los más altos estándares de seguridad y encriptación, garantizando que tu información personal y financiera esté siempre protegida.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            ¿Cual es el listado de Libros?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>El listado completo de los más de <strong>30,000 recursos</strong> se encuentra categorizado en la sección <strong>"Tu Mapa Hacia el Éxito"</strong> (arriba). La lista es dinámica y se actualiza constantemente con nuevas adiciones sin costo adicional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha -->
+                <div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            ¿Cúales son las formas de pago?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Aceptamos todas las tarjetas de crédito y débito (<strong>Visa, Mastercard</strong>, etc.), pagos directos por <strong>Transferencia Bancaria</strong> y mediante la plataforma <strong>Mercado Pago</strong>, dependiendo de tu ubicación geográfica.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            ¿Qué sucede si pierdo mi acceso?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Tu acceso es <strong>de por vida</strong> y está vinculado a tu cuenta. Si por alguna razón técnica pierdes el enlace a Google Drive, puedes contactarnos por WhatsApp y te lo reenviaremos de inmediato, sin preguntas.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            ¿Que son los Epub?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Epub es un formato de archivo estándar para libros digitales, diseñado para ser <strong>reajustable</strong>; es decir, el texto se adapta automáticamente al tamaño de la pantalla de tu lector de ebooks, móvil o tablet, mejorando la experiencia de lectura a diferencia del PDF.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ extra para mantener la columna -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            ¿Hay límite de descargas?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No, puedes descargar todos los libros y audiolibros que desees a tus dispositivos. El acceso es <strong>ilimitado y de por vida</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="faq-contact">¿Tienes más dudas o preguntas?</h2>
+            
+            <!-- NUEVO TEMPORIZADOR FINAL -->
+            <div class="final-cta-timer">
+                <h3>¡LA OFERTA EXCLUSIVA TERMINA EN!</h3>
+                <div class="countdown-and-button" style="display: block;">
+                    <div class="countdown" id="countdown-bottom" style="justify-content: center;">
+                        <span data-target="hours" class="countdown-item">00</span>
+                        <span class="separator">:</span>
+                        <span data-target="minutes" class="countdown-item">00</span>
+                        <span class="separator">:</span>
+                        <span data-target="seconds" class="countdown-item">00</span>
+                    </div>
+                </div>
+                <div class="cta-button-container" style="padding-top: 0;">
+                    <!-- REDIRIGIDO A CHECKOUT.HTML -->
+                    <a href="checkout.html" class="cta-button-general">¡SÍ, QUIERO EL 75% DE DESCUENTO!</a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- NUEVO: PIE DE PÁGINA (FOOTER) -->
+    <div class="main-footer">
+        <div class="container">
+            <img src="https://i.ibb.co/pjHCxxgX/Dise-o-sin-t-tulo.png" alt="Grandes Cursos Digitales Logo" class="footer-logo">
+            <p class="footer-company">GRANDES CURSOS DIGITALES</p>
+            <p style="color: #ccc;">Invierte en el conocimiento que te impulsa.</p>
+            <p class="footer-copy">© 2025 Grandes Cursos Digitales. Todos los derechos reservados. | Contacto Legal | Política de Privacidad</p>
+        </div>
+    </div>
+<a 
+    href="https://wa.me/3425841350" 
+    class="whatsapp-float" 
+    target="_blank"
+    title="Contáctanos por WhatsApp"
+>
+    <img 
+        src="https://i.ibb.co/7NXth2Wd/WhatsApp.png" 
+        alt="WhatsApp" 
+        border="0"
+    >
+</a>
+    <!-- JavaScript para el Temporizador y FAQ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Temporizador de Cuenta Regresiva (Countdown) ---
+            
+            // Referencias a los elementos de ambos temporizadores
+            const countdownContainers = {
+                top: document.getElementById('countdown-top'),
+                bottom: document.getElementById('countdown-bottom')
+            };
+
+            // Simulación de 10 horas restantes para el temporizador
+            const now = new Date();
+            // Creamos un tiempo de caducidad que es 10 horas después del inicio de la carga
+            const expiryTime = new Date(now.getTime() + (10 * 60 * 60 * 1000)); 
+
+            // Actualiza la fecha final en texto
+            const endDateElementTop = document.getElementById('end-date-top');
+            const options = { day: '2-digit', month: 'long', year: 'numeric' };
+            endDateElementTop.textContent = expiryTime.toLocaleDateString('es-ES', options).toUpperCase();
+            
+            function updateTime() {
+                const now = new Date().getTime();
+                const distance = expiryTime - now;
+
+                // Si el tiempo terminó, reinicia o detiene
+                if (distance < 0) {
+                    // Mantiene el último estado o cambia a 00
+                    const zero = '00';
+                    [countdownContainers.top, countdownContainers.bottom].forEach(container => {
+                        if(container) {
+                            container.querySelector('[data-target="hours"]').textContent = zero;
+                            container.querySelector('[data-target="minutes"]').textContent = zero;
+                            container.querySelector('[data-target="seconds"]').textContent = zero;
+                        }
+                    });
+                    return; // No limpies el intervalo para que siga actualizando el 00
+                }
+
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                const h = String(hours).padStart(2, '0');
+                const m = String(minutes).padStart(2, '0');
+                const s = String(seconds).padStart(2, '0');
+
+                // Actualiza ambos temporizadores
+                [countdownContainers.top, countdownContainers.bottom].forEach(container => {
+                    if(container) {
+                        container.querySelector('[data-target="hours"]').textContent = h;
+                        container.querySelector('[data-target="minutes"]').textContent = m;
+                        container.querySelector('[data-target="seconds"]').textContent = s;
+                    }
+                });
+            }
+
+            // Inicia la cuenta regresiva cada 1 segundo
+            const interval = setInterval(updateTime, 1000);
+            updateTime();
+
+            // --- 2. Acordeón FAQ y Negritas ---
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                const icon = item.querySelector('.faq-icon');
+
+                // Procesamiento de Negritas (reemplaza *texto* por <strong>texto</strong>)
+                const answerParagraph = answer.querySelector('p');
+                if (answerParagraph) {
+                    let content = answerParagraph.innerHTML;
+                    content = content.replace(/\*([^\*]+)\*/g, '<strong>$1</strong>');
+                    answerParagraph.innerHTML = content;
+                }
+                
+                // Lógica de acordeón
+                question.addEventListener('click', () => {
+                    // Cierra otras respuestas abiertas
+                    document.querySelectorAll('.faq-answer.show').forEach(openAnswer => {
+                        if (openAnswer !== answer) {
+                            openAnswer.classList.remove('show');
+                            openAnswer.previousElementSibling.querySelector('.faq-icon').classList.remove('rotate');
+                        }
+                    });
+
+                    // Abre/cierra la respuesta clicada
+                    answer.classList.toggle('show');
+                    icon.classList.toggle('rotate');
+                });
+            });
+
+
+            // --- 3. Temporizador Sticky que aparece al hacer scroll ---
+            const stickyTimer = document.getElementById('sticky-timer');
+            // Calcula la altura para esconder el temporizador inicialmente
+            const activationPoint = 500; // Muestra después de 500px de scroll
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > activationPoint) { 
+                    stickyTimer.classList.add('visible');
+                } else {
+                    stickyTimer.classList.remove('visible');
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>

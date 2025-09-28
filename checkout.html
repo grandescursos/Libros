@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Seguro - Acceso VIP</title>
+    <!-- Usando las fuentes del video: Oswald para títulos y Open Sans para texto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Oswald:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos Globales (mismos que antes) */
+        body {
+            font-family: 'Open Sans', sans-serif; 
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 60px; /* Para dejar espacio al sticky timer */
+        }
+        h1, h2, h3, .oswald {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .color-rojo { color: #CC0000; }
+        .color-amarillo { color: #FFC300; }
+        .color-verde { color: #2ecc71; }
+        .bg-rojo { background-color: #CC0000; }
+
+        /* Estilos del Header y Logo */
+        header {
+            background-color: #fff;
+            padding: 40px 0; 
+            border-bottom: 3px solid #CC0000;
+            text-align: center;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .logo-wrapper {
+            flex-grow: 1; 
+            text-align: center;
+        }
+        .selector-placeholder {
+            width: 150px; 
+            visibility: hidden;
+        }
+        .logo {
+            max-width: 300px; 
+            height: auto;
+            animation: bounce 2s infinite ease-in-out; 
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @media (max-width: 768px) {
+            .logo { max-width: 200px; }
+            header .container { justify-content: space-around; }
+            .selector-placeholder { display: none; }
+        }
+        
+        /* Selector de País */
+        .country-selector {
+            position: relative;
+            width: 150px; 
+            z-index: 1100; 
+            text-align: right;
+        }
+        .current-country-button {
+            background: #eee;
+            border: 2px solid #CC0000;
+            border-radius: 50px; 
+            padding: 8px 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.9em;
+            font-weight: 700;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+        .current-country-button:hover { background: #ddd; }
+        .flag-icon { font-size: 1.5em; line-height: 1; }
+        .country-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            margin-top: 5px;
+            max-height: 250px;
+            overflow-y: auto;
+            text-align: left;
+            width: 200px;
+        }
+        .country-dropdown.open { display: block; }
+        .country-dropdown p {
+            padding: 10px 15px;
+            margin: 0;
+            cursor: pointer;
+            transition: background-color 0.1s;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .country-dropdown p:hover {
+            background-color: #f0f0f0;
+            color: #CC0000;
+        }
+
+        /* Bloque de Temporizador Fijo (Sticky Top Bar) */
+        .top-offer {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #CC0000; 
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+        }
+        .countdown-and-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .countdown {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #000;
+        }
+        .countdown-item {
+            background-color: #fff;
+            color: #000; 
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 1.4em;
+            font-weight: 900;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 35px;
+            height: 35px;
+        }
+        .separator {
+            font-size: 1.4em;
+            font-weight: 900;
+            color: #FFC300;
+        }
+        .top-offer-text {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        /* Contenido Principal del Checkout */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            padding: 40px 0;
+        }
+        @media (max-width: 768px) {
+            .checkout-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Columna de Formulario */
+        .form-column {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-column h2 {
+            font-size: 1.8em;
+            color: #CC0000;
+            margin-bottom: 20px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .input-full, .select-full, .input-half {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        .input-full:focus, .select-full:focus, .input-half:focus {
+            border-color: #CC0000;
+            outline: none;
+        }
+        .input-row { display: flex; gap: 15px; }
+        .input-row > div { flex: 1; }
+        .phone-group { display: flex; gap: 10px; }
+        .phone-group .select-code { 
+            flex-basis: 30%;
+            max-width: 100px;
+            text-align: center;
+        }
+        .phone-group .input-number { flex-grow: 1; }
+        
+        /* Columna de Resumen de Compra */
+        .summary-column {
+            background-color: #000;
+            color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            height: fit-content;
+        }
+        .summary-column h3 {
+            font-size: 1.5em;
+            color: #FFC300;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+        .summary-total {
+            border-top: 1px solid #555;
+            padding-top: 15px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5em;
+            font-weight: 900;
+            font-family: 'Oswald', sans-serif;
+            color: #2ecc71; /* Verde para el total */
+        }
+        .summary-details {
+            font-size: 0.8em;
+            color: #aaa;
+            margin-top: 10px;
+        }
+        
+        /* Opciones de Pago (Botones) */
+        .payment-options { margin-top: 30px; }
+        .payment-options h2 {
+            font-size: 1.5em;
+            color: #000;
+            margin-bottom: 20px;
+        }
+        
+        .payment-button {
+            width: 100%; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between; 
+            padding: 15px;
+            margin-bottom: 15px;
+            background: linear-gradient(145deg, #FF6F00, #CC0000); 
+            border: 2px solid #CC0000;
+            color: white; 
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            text-align: left;
+            display: flex; 
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+        }
+        .payment-button:hover {
+            background: linear-gradient(145deg, #CC5F00, #A00000); 
+            transform: scale(1.02); 
+            box-shadow: 0 8px 20px rgba(255, 111, 0, 0.6);
+        }
+        
+        .button-text-container {
+            flex-grow: 1; 
+            text-align: left; 
+        }
+        
+        .payment-button img {
+            max-height: 50px; 
+            max-width: 150px; 
+            background-color: transparent; 
+            padding: 0; 
+            border-radius: 0;
+            object-fit: contain; 
+            margin-left: 10px; 
+        }
+        .payment-button.transferencia { justify-content: center; }
+        .payment-button.transferencia .button-text-container {
+             text-align: center; 
+             font-size: 0.95em; 
+        }
+
+
+        /* Botón Flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366; 
+            color: #FFF;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            line-height: 60px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            z-index: 1500;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+            overflow: hidden; 
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+        }
+        .whatsapp-float img {
+            width: 30px; 
+            height: 30px; 
+            margin-top: 15px; 
+            border-radius: 50%; 
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px; height: 50px; font-size: 25px; line-height: 50px; bottom: 15px; right: 15px;
+            }
+            .whatsapp-float img { margin-top: 10px; width: 25px; height: 25px; }
+            .summary-column { margin-top: 20px; }
+            .country-selector { width: auto; position: static; text-align: center; }
+        }
+
+        /* Footer de Seguridad */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #888;
+            font-size: 0.9em;
+            border-top: 1px solid #ccc;
+            margin-top: 40px;
+        }
+
+        /* ESTILO PARA EL CARTEL DE ALERTA SIMULADO */
+        #simulated-alert-box {
+            position: fixed; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            background: #CC0000; 
+            color: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            z-index: 3000; 
+            font-family: 'Open Sans', sans-serif; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.5); 
+            font-weight: 700; 
+            text-align: center;
+            display: none;
+            max-width: 80%;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor del Cartel de Alerta Simulado -->
+    <div id="simulated-alert-box"></div>
+
+    <!-- Bloque de Temporizador Fijo (Sticky Top Bar) -->
+    <div class="top-offer" id="sticky-timer">
+        <div class="top-offer-text">
+            FINALIZA LA OFERTA EXCLUSIVA: <span id="end-date-top">28 DE SEPTIEMBRE DE 2025</span>
+        </div>
+        <div class="countdown-and-button">
+            <div class="countdown" id="countdown-top">
+                <span data-target="hours" class="countdown-item">00</span>
+                <span class="separator">:</span>
+                <span data-target="minutes" class="countdown-item">00</span>
+                <span class="separator">:</span>
+                <span data-target="seconds" class="countdown-item">00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header con Logo y Selector de País -->
+    <header>
+        <div class="container">
+            <!-- Selector de País (Izquierda en la grilla) -->
+            <div class="country-selector">
+                <div class="current-country-button" onclick="toggleCountryDropdown()">
+                    <span id="current-flag" class="flag-icon">🇦🇷</span>
+                    <span id="current-currency">ARS</span>
+                </div>
+                <div id="country-dropdown" class="country-dropdown">
+                    <!-- El contenido se genera dinámicamente con JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Logo Centrado -->
+            <div class="logo-wrapper">
+                <img src="https://i.ibb.co/pjHCxxgX/Dise-o-sin-t-tulo.png" alt="Logo de Libros VIP" class="logo">
+            </div>
+            
+            <!-- Placeholder para mantener el centrado del logo en desktop (oculto en móvil) -->
+            <div class="selector-placeholder"></div>
+        </div>
+    </header>
+
+    <!-- Contenido del Checkout -->
+    <div class="container">
+        <div class="checkout-grid">
+            
+            <!-- Columna de Formulario (Izquierda) -->
+            <div class="form-column">
+                <h2 class="oswald">1. Completa tus Datos para Acceder</h2>
+                
+                <form id="checkoutForm">
+                    
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" class="input-full" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastname">Apellido</label>
+                            <input type="text" id="lastname" class="input-full" placeholder="Tu apellido" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico (Aquí recibirás tu acceso)</label>
+                        <input type="email" id="email" class="input-full" placeholder="tu.correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Número de WhatsApp (con Código de País)</label>
+                        <div class="phone-group">
+                            <input type="text" id="country-code" class="select-code" placeholder="+XX" required pattern="^\+\d{1,4}$" title="Debe empezar con '+' seguido de 1 a 4 dígitos.">
+                            <input type="tel" id="phone" class="input-number" placeholder="Ej: 11 4567 8901" required>
+                        </div>
+                    </div>
+                    
+                    <p style="font-size: 0.9em; color: #CC0000; font-weight: 600;">
+                        *Tu acceso digital de por vida y la comunicación de soporte se enviarán al email y WhatsApp proporcionados.
+                    </p>
+                </form>
+
+                <!-- OPCIONES DE PAGO -->
+                <div class="payment-options">
+                    <h2 class="oswald">2. Selecciona tu Opción de Pago</h2>
+                    
+                    <!-- Opción 1: Mercado Pago (Solo AR) -->
+                    <a href="#" 
+                       id="mp-button"
+                       onclick="processPayment('mercado_pago'); return false;" 
+                       class="payment-button" 
+                       title="Pagar con Mercado Pago">
+                        <span class="button-text-container">Pagar con Mercado Pago</span>
+                        <img src="https://i.ibb.co/JW9kSPxq/mercado-pago-logo.png" alt="mercado-pago-logo" border="0">
+                    </a>
+
+                    <!-- Opción 2: Transferencia Bancaria - AHORA REDIRIGE -->
+                    <a href="#" 
+                       onclick="processPayment('transferencia'); return false;" 
+                       class="payment-button transferencia" 
+                       title="Pagar por Transferencia Bancaria">
+                        <span class="button-text-container" id="transferencia-button-text" style="text-align: center;">
+                            Pagar por Transferencia Bancaria (ARS, BRL, MXN, USD, EUR)
+                        </span>
+                    </a>
+
+                    <!-- Opción 3: PayPal (Siempre activo) -->
+                    <a href="#" 
+                       id="pp-button"
+                       onclick="processPayment('paypal'); return false;"
+                       class="payment-button" 
+                       title="Pagar con PayPal (Acepta múltiples monedas)">
+                        <span class="button-text-container">Pagar con PayPal</span>
+                        <img src="https://i.ibb.co/R4DSh4dP/paypal-transparent-paypal-free-free-png.png" alt="PayPal Logo" border="0">
+                    </a>
+                    
+                </div>
+                
+            </div>
+            
+         <div class="summary-column">
+                <h3>Resumen de tu Pedido</h3>
+
+                <div class="summary-item">
+                    <span>Producto:</span>
+                    <span style="font-weight: 700;">Mega Biblioteca VIP (Acceso Ilimitado)</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Precio Regular:</span>
+                    <span id="price-regular">ARS39.600</span>
+                </div>
+
+                <div class="summary-item">
+                    <span>Descuento Aplicado (75%):</span>
+                    <span id="price-discount" style="color: #ffc107; font-weight: 700;">-ARS29.700</span>
+                </div>
+
+                <div class="summary-item">
+                    <span>Costo de Envío:</span>
+                    <span style="color: #2ecc71; font-weight: 700;">GRATIS</span>
+                </div>
+                
+                <div class="summary-total">
+                    <span>Total a Pagar HOY:</span>
+                    <span id="price-final">ARS9.900</span>
+                </div>
+                
+                <p class="summary-details">
+                    *El cargo final aparecerá como **Grandes Cursos Digitales** o similar en tu extracto de pago.
+                </p>
+
+                <p style="text-align: center; margin-top: 20px; font-weight: 600; font-size: 1em; color: #fff;">
+                    🔒 Compra 100% segura y encriptada.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón de WhatsApp Flotante (Punta baja derecha) -->
+    <a href="#" id="whatsapp-float-btn" target="_blank" class="whatsapp-float" title="Soporte por WhatsApp">
+        <img src="https://i.ibb.co/7NXth2Wd/WhatsApp.png" alt="WhatsApp Logo">
+    </a>
+
+    <footer>
+        <p>© 2025 Libros VIP. Todos los derechos reservados. Política de Privacidad | Términos de Servicio</p>
+    </footer>
+
+    <!-- JavaScript para el Temporizador, Detección de País y Precios Dinámicos -->
+    <script>
+        // --- 0. CONFIGURACIÓN DE URLS DE PAGO POR PAÍS/MONEDA (Ajustar Aquí) ---
+        const paymentUrls = {
+            // Mercado Pago URLs por código de país
+            mercado_pago: {
+                'AR': 'https://mpago.la/link-pago-argentina-ars',
+                'DEFAULT': 'https://mpago.la/link-pago-argentina-ars' 
+            },
+            // PayPal es global
+            paypal: {
+                'DEFAULT': 'https://www.paypal.com/ncp/payment/2V8KSB8KSRLVG' 
+            }
+        };
+
+        // --- 1. CONFIGURACIÓN DE PAÍSES Y PRECIOS DINÁMICOS ---
+        const BASE_FINAL_USD = 7.00; 
+        const DISCOUNT_PERCENTAGE = 0.75; 
+        
+        // Datos de países y tasas de cambio simuladas. 
+        const countryList = [
+            { code: 'AR', name: 'Argentina', flag: '🇦🇷', currency: 'ARS', symbol: '$', rate: 1414.28, finalPrice: 9900.00 }, 
+            { code: 'US', name: 'EE. UU. (USD)', flag: '🇺🇸', currency: 'USD', symbol: 'USD', rate: 1.00, finalPrice: null }, 
+            { code: 'MX', name: 'México', flag: '🇲🇽', currency: 'MXN', symbol: '$', rate: 18.00, finalPrice: null },
+            { code: 'BR', name: 'Brasil', flag: '🇧🇷', currency: 'BRL', symbol: 'R$', rate: 5.20, finalPrice: null },
+            { code: 'EU', name: 'España / Europa', flag: '🇪🇺', currency: 'EUR', symbol: '€', rate: 0.92, finalPrice: null },
+            { code: 'CO', name: 'Colombia', flag: '🇨🇴', currency: 'COP', symbol: '$', rate: 3900.00, finalPrice: null },
+            { code: 'CL', name: 'Chile', flag: '🇨🇱', currency: 'CLP', symbol: '$', rate: 950.00, finalPrice: null },
+            { code: 'PE', name: 'Perú', flag: '🇵🇪', currency: 'PEN', symbol: 'S/', rate: 3.80, finalPrice: null },
+        ];
+
+        const currencyData = countryList.reduce((acc, item) => {
+            acc[item.code] = item;
+            return acc;
+        }, {});
+        
+        currencyData['DEFAULT'] = currencyData['US'];
+
+        function getCurrentCountryCode() {
+            const storedCode = localStorage.getItem('selectedCountryCode');
+            const initialCode = storedCode || 'AR'; 
+            return initialCode; 
+        }
+
+        function selectCountry(newCode) {
+            localStorage.setItem('selectedCountryCode', newCode);
+            document.getElementById('country-dropdown').classList.remove('open');
+            updatePricingDisplay();
+        }
+
+        function getPricingDetails(countryCode) {
+            let data = currencyData[countryCode.toUpperCase()] || currencyData['DEFAULT'];
+
+            let finalLocalPrice;
+            
+            if (data.code === 'AR') {
+                finalLocalPrice = data.finalPrice;
+            } else {
+                // Cálculo para otros países (BASE_FINAL_USD * Tasa de cambio)
+                finalLocalPrice = BASE_FINAL_USD * data.rate;
+            }
+
+            const regularLocalPrice = finalLocalPrice / (1 - DISCOUNT_PERCENTAGE);
+            const discountLocalAmount = regularLocalPrice - finalLocalPrice;
+
+            return {
+                code: data.code,
+                flag: data.flag,
+                symbol: data.symbol,
+                currency: data.currency,
+                regular: regularLocalPrice,
+                discount: discountLocalAmount,
+                final: finalLocalPrice,
+                name: data.name,
+            };
+        }
+        
+        function formatCurrency(amount, pricing) {
+            // Definir cuántos decimales usar
+            const isZeroDecimal = pricing.currency === 'CLP' || pricing.currency === 'COP';
+            const decimals = isZeroDecimal ? 0 : 2;
+            
+            // 1. Redondear y aplicar el separador de miles correcto
+            let formatted = amount.toFixed(decimals);
+
+            // Reemplazar punto decimal por coma si es EUR
+            if (pricing.symbol === '€') {
+                formatted = formatted.replace('.', ',');
+            }
+            
+            // 2. Aplicar el formato de moneda (símbolo antes o después)
+            if (pricing.symbol === '€') {
+                 return `${formatted} ${pricing.symbol}`;
+            } else if (pricing.symbol === 'USD') {
+                 return `${pricing.symbol} ${formatted}`; // USD7.00
+            } else if (pricing.currency === 'PEN') {
+                 return `${pricing.symbol} ${formatted}`; // S/26.60
+            } else {
+                return `${pricing.symbol} ${formatted}`; // $9.900.00 o R$37.10
+            }
+        }
+        
+        // --- FUNCIÓN PARA GESTIONAR ESTADOS DE BOTONES DE PAGO ---
+        function updatePaymentButtonStates(countryCode) {
+            const mpButton = document.getElementById('mp-button');
+            const ppButton = document.getElementById('pp-button');
+            
+            // Mercado Pago solo para AR
+            if (mpButton) {
+                if (countryCode === 'AR') {
+                    mpButton.style.opacity = '1';
+                    mpButton.style.pointerEvents = 'auto';
+                    mpButton.setAttribute('title', 'Pagar con Mercado Pago');
+                } else {
+                    mpButton.style.opacity = '0.5';
+                    mpButton.style.pointerEvents = 'none'; // Deshabilita clicks
+                    mpButton.setAttribute('title', 'Mercado Pago solo disponible para pagos en ARS (Argentina)');
+                }
+            }
+
+            // PayPal: SIEMPRE ACTIVO
+            if (ppButton) {
+                ppButton.style.opacity = '1';
+                ppButton.style.pointerEvents = 'auto';
+                ppButton.setAttribute('title', 'Pagar con PayPal (Acepta múltiples monedas)');
+            }
+        }
+        
+        function updatePricingDisplay() {
+            const countryCode = getCurrentCountryCode();
+            const pricing = getPricingDetails(countryCode);
+            const formattedPrice = formatCurrency(pricing.final, pricing);
+
+            // Actualizar Selector de País
+            document.getElementById('current-flag').textContent = pricing.flag;
+            document.getElementById('current-currency').textContent = pricing.currency;
+
+            // Actualizar Resumen de Compra
+            document.getElementById('price-regular').textContent = formatCurrency(pricing.regular, pricing);
+            document.getElementById('price-discount').textContent = `-${formatCurrency(pricing.discount, pricing)}`;
+            document.getElementById('price-final').textContent = formattedPrice;
+            
+            // Actualizar el estado de los botones de pago
+            updatePaymentButtonStates(countryCode); 
+        }
+
+        function renderCountryDropdown() {
+            const dropdown = document.getElementById('country-dropdown');
+            dropdown.innerHTML = ''; 
+            
+            countryList.forEach(country => {
+                const p = document.createElement('p');
+                p.textContent = `${country.flag} ${country.name} (${country.currency})`;
+                p.setAttribute('onclick', `selectCountry('${country.code}')`);
+                dropdown.appendChild(p);
+            });
+        }
+        
+        function toggleCountryDropdown() {
+            const dropdown = document.getElementById('country-dropdown');
+            dropdown.classList.toggle('open');
+        }
+
+        window.addEventListener('click', function(e) {
+            const selector = document.querySelector('.country-selector');
+            const dropdown = document.getElementById('country-dropdown');
+            // Cierra el dropdown si se hace clic fuera de él
+            if (dropdown.classList.contains('open') && !selector.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+
+
+        // Implementación del cartel de alerta simulado
+        window.simulatedAlert = function(message) {
+            const messageBox = document.getElementById('simulated-alert-box');
+            if (!messageBox) return;
+
+            messageBox.innerHTML = message;
+            messageBox.style.display = 'block';
+
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 5000); 
+        };
+        
+        // Función UNIFICADA: Procesa el formulario y redirige
+        function processPayment(paymentType) {
+            const form = document.getElementById('checkoutForm');
+            
+            // Validación básica del formulario
+            if (!form.checkValidity()) {
+                form.reportValidity(); 
+                return; 
+            }
+
+            const countryCode = getCurrentCountryCode();
+            let targetUrl = '';
+            let target = '_blank'; 
+            let redirect = true;
+
+            // --- LÓGICA DE RESTRICCIÓN DE PAGO (SOLO MP RESTRINGIDO) ---
+            if (paymentType === 'mercado_pago' && countryCode !== 'AR') {
+                window.simulatedAlert(`
+                    <p>❌ **MERCADO PAGO NO DISPONIBLE**</p>
+                    <p style="font-weight: normal; margin: 5px 0 0;">Esta opción de pago solo es válida para **Argentina (ARS)**.</p>
+                    <p style="font-weight: normal; margin: 0;">Por favor, selecciona Transferencia o PayPal.</p>
+                `);
+                return; 
+            }
+            // --- FIN DE RESTRICCIÓN DE PAGO ---
+            
+            // Almacenar datos del usuario antes de redirigir (opcional)
+            localStorage.setItem('checkoutName', document.getElementById('name').value);
+            localStorage.setItem('checkoutEmail', document.getElementById('email').value);
+            localStorage.setItem('checkoutPhoneCode', document.getElementById('country-code').value);
+            localStorage.setItem('checkoutPhoneNumber', document.getElementById('phone').value);
+
+            switch (paymentType) {
+                case 'paypal':
+                    // PayPal siempre redirige
+                    targetUrl = paymentUrls.paypal[countryCode] || paymentUrls.paypal.DEFAULT;
+                    break;
+
+                case 'mercado_pago':
+                    // MP solo redirige si es AR
+                    targetUrl = paymentUrls.mercado_pago[countryCode] || paymentUrls.mercado_pago.DEFAULT;
+                    break;
+                    
+                case 'transferencia':
+                    // Muestra el cartel solicitado
+                    const alertMessage = `
+                        <p style="margin: 0; font-size: 1.2em;">TRANSFERENCIAS BANCARIAS DISPONIBLES EN:</p>
+                        <p style="margin: 10px 0 0; font-size: 1.5em; color: #FFC300;">
+                            ARS, BRL, MXN, USD y EUR
+                        </p>
+                        <p style="margin: 10px 0 0; font-size: 0.9em; font-weight: 400;">(Serás redirigido a la página de detalles de pago)</p>
+                    `;
+                    window.simulatedAlert(alertMessage);
+                    
+                    // REDIRECCIÓN A LA NUEVA PÁGINA con el código de moneda
+                    targetUrl = `transferencia.html?currency=${countryCode}`; 
+                    target = '_self'; // Abrir en la misma pestaña
+                    break; 
+
+                default:
+                    window.simulatedAlert(`Tipo de pago no reconocido: ${paymentType}`);
+                    redirect = false;
+                    break;
+            }
+            
+            // Redirección si es necesario
+            if (redirect && targetUrl) {
+                window.open(targetUrl, target);
+            }
+        }
+
+
+        // --- 3. INICIALIZACIÓN DE LA PÁGINA ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCountryDropdown();
+            updatePricingDisplay();
+            
+            // Lógica de temporizador (misma que antes)
+            const countdownContainer = document.getElementById('countdown-top');
+            const now = new Date();
+            // Expira 10 horas después de la carga
+            const expiryTime = new Date(now.getTime() + (10 * 60 * 60 * 1000)); 
+            const endDateElementTop = document.getElementById('end-date-top');
+            const options = { day: '2-digit', month: 'long', year: 'numeric' };
+            endDateElementTop.textContent = expiryTime.toLocaleDateString('es-ES', options).toUpperCase();
+            
+            function updateTime() {
+                const now = new Date().getTime();
+                const distance = expiryTime - now;
+
+                if (distance < 0) {
+                    const zero = '00';
+                    if(countdownContainer) {
+                        countdownContainer.querySelector('[data-target="hours"]').textContent = zero;
+                        countdownContainer.querySelector('[data-target="minutes"]').textContent = zero;
+                        countdownContainer.querySelector('[data-target="seconds"]').textContent = zero;
+                    }
+                    clearInterval(interval);
+                    return;
+                }
+
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                const h = String(hours).padStart(2, '0');
+                const m = String(minutes).padStart(2, '0');
+                const s = String(seconds).padStart(2, '0');
+
+                if(countdownContainer) {
+                    countdownContainer.querySelector('[data-target="hours"]').textContent = h;
+                    countdownContainer.querySelector('[data-target="minutes"]').textContent = m;
+                    countdownContainer.querySelector('[data-target="seconds"]').textContent = s;
+                }
+            }
+            const interval = setInterval(updateTime, 1000);
+            updateTime();
+
+            // Preparación de redirección de WhatsApp (Botón Flotante)
+            const whatsappFloatLink = document.getElementById('whatsapp-float-btn');
+            const phoneNumber = '5493425841350'; // Reemplaza con tu número de WhatsApp
+            
+            if (whatsappFloatLink) {
+                whatsappFloatLink.addEventListener('click', (e) => {
+                    // Prevenir la redirección inmediata para construir el enlace
+                    e.preventDefault(); 
+                    
+                    const name = document.getElementById('name').value || 'Cliente';
+                    const email = document.getElementById('email').value || 'No proporcionado';
+                    const countryCode = document.getElementById('country-code').value || '';
+                    const phone = document.getElementById('phone').value || 'No proporcionado';
+                    
+                    let message = `Hola, he completado el checkout y necesito ayuda con mi pedido de la Mega Biblioteca VIP. Mis datos de contacto son: Nombre: ${name}, Email: ${email}, WhatsApp: ${countryCode}${phone}.`;
+                    
+                    const encodedMessage = encodeURIComponent(message);
+                    const finalUrl = `https://wa.me/3425841350`;
+                    
+                    // Abrir la URL construida en una nueva pestaña
+                    window.open(finalUrl, '_blank');
+                });
+            }
+        });
+        
+    </script>
+</body>
+</html>
